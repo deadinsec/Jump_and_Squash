@@ -1,0 +1,189 @@
+:root {
+  --bg: #1b1d2a;
+  --panel: #12131c;
+  --text: #f1f3ff;
+  --good: #66e09b;
+  --sky: #6eb6ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: radial-gradient(circle at 50% 20%, #2d3554, #11141f 70%);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#gameRoot {
+  position: relative;
+  width: min(96vw, 960px);
+  max-height: calc(100vh - 24px);
+  background: var(--panel);
+  border: 2px solid #30344d;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+#gameCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated;
+  background: var(--sky);
+}
+
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#scoreLabel {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+#highScoreLabel {
+  position: absolute;
+  top: 38px;
+  left: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+#stateLabel {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(1.2rem, 3vw, 2.2rem);
+  font-weight: 800;
+  text-align: center;
+  white-space: pre-line;
+  text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+  display: none;
+}
+
+#restartBtn {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translateX(-50%);
+  background: var(--good);
+  color: #0b2a16;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  pointer-events: auto;
+  display: none;
+}
+
+#hintLabel {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  font-size: 0.85rem;
+  opacity: 0.86;
+  text-align: right;
+  line-height: 1.4;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  body {
+    padding: 10px;
+  }
+
+  #gameRoot {
+    width: min(98vw, 860px);
+    border-radius: 10px;
+  }
+
+  #scoreLabel {
+    font-size: 1rem;
+  }
+
+  #highScoreLabel {
+    top: 34px;
+    font-size: 0.92rem;
+  }
+
+  #stateLabel {
+    width: 88%;
+    font-size: clamp(1rem, 3.4vw, 1.8rem);
+  }
+
+  #restartBtn {
+    top: 58%;
+    padding: 9px 16px;
+    font-size: 0.95rem;
+  }
+
+  #hintLabel {
+    font-size: 0.78rem;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+    background: #11141f;
+  }
+
+  #gameRoot {
+    width: 100vw;
+    border: none;
+    border-radius: 0;
+    max-height: 100vh;
+    box-shadow: none;
+  }
+
+  #scoreLabel {
+    top: calc(8px + env(safe-area-inset-top));
+    left: 10px;
+    font-size: 0.9rem;
+  }
+
+  #highScoreLabel {
+    top: calc(30px + env(safe-area-inset-top));
+    left: 10px;
+    font-size: 0.82rem;
+  }
+
+  #stateLabel {
+    width: 92%;
+    top: 40%;
+    font-size: clamp(0.95rem, 4.8vw, 1.5rem);
+  }
+
+  #restartBtn {
+    top: 61%;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+  }
+
+  #hintLabel {
+    right: 10px;
+    top: calc(8px + env(safe-area-inset-top));
+    font-size: 0.7rem;
+    line-height: 1.3;
+  }
+}

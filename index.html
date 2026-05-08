@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jump and Squash</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="gameRoot">
+    <canvas id="gameCanvas" width="960" height="540"></canvas>
+    <div id="hud">
+      <div id="scoreLabel">Score: 0</div>
+      <div id="highScoreLabel">High Score: 0</div>
+      <div id="stateLabel"></div>
+      <button id="restartBtn" type="button">Restart (R)</button>
+      <div id="hintLabel">Move: A/D or Left/Right<br>Jump: W/Up/Space</div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
